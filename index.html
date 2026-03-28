@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&amp;family=Manrope:wght@200..800&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- AOS Animate on Scroll -->
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-container": "#154452",
+              "secondary-container": "#fd885e",
+              "on-tertiary-fixed-variant": "#2d4d44",
+              "on-secondary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "inverse-on-surface": "#eff1f1",
+              "outline": "#71787b",
+              "on-surface": "#191c1d",
+              "surface-container-highest": "#e1e3e3",
+              "primary": "#002d39",
+              "on-error": "#ffffff",
+              "surface-variant": "#e1e3e3",
+              "tertiary-fixed": "#c7eade",
+              "tertiary": "#0d2e26",
+              "secondary": "#9f411d",
+              "tertiary-fixed-dim": "#abcec2",
+              "surface-tint": "#396473",
+              "surface-dim": "#d8dada",
+              "on-tertiary-fixed": "#002019",
+              "surface-container-low": "#f2f4f4",
+              "on-tertiary": "#ffffff",
+              "on-background": "#191c1d",
+              "on-secondary-fixed": "#390c00",
+              "on-secondary-fixed-variant": "#802a07",
+              "on-error-container": "#93000a",
+              "surface-bright": "#f8fafa",
+              "error": "#ba1a1a",
+              "primary-fixed": "#bde9fb",
+              "on-primary-container": "#85b1c1",
+              "inverse-surface": "#2e3131",
+              "tertiary-container": "#24443c",
+              "on-primary-fixed-variant": "#1f4c5a",
+              "on-primary-fixed": "#001f28",
+              "background": "#f8fafa",
+              "surface": "#f8fafa",
+              "on-surface-variant": "#41484b",
+              "surface-container-high": "#e6e8e9",
+              "surface-container": "#eceeee",
+              "secondary-fixed-dim": "#ffb59c",
+              "on-secondary-container": "#722100",
+              "primary-fixed-dim": "#a2cdde",
+              "outline-variant": "#c1c8cb",
+              "secondary-fixed": "#ffdbcf",
+              "inverse-primary": "#a2cdde",
+              "error-container": "#ffdad6",
+              "on-primary": "#ffffff",
+              "on-tertiary-container": "#8fb1a6"
+            },
+            fontFamily: {
+              "headline": ["Epilogue", "sans-serif"],
+              "body": ["Manrope", "sans-serif"],
+              "label": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .dark .glass-card {
+        background: rgba(30, 41, 59, 0.7);
+      }
+      .clinical-gradient {
+        background: linear-gradient(135deg, #fd885e 0%, #9f411d 100%);
+      }
+      .asymmetric-bleed {
+        width: calc(100% + 4rem);
+        margin-right: -4rem;
+      }
+      html { scroll-behavior: smooth; }
+      nav { transition: padding 0.3s ease, box-shadow 0.3s ease; }
+
+      /* ── Hero Video Background ── */
+      #hero-video-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+        opacity: 0.18;
+        pointer-events: none;
+      }
+      .dark #hero-video-bg { opacity: 0.12; }
+
+      /* ── Floating particles ── */
+      #particles-canvas {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* ── Hero text animations ── */
+      .hero-badge   { opacity: 0; transform: translateY(-20px); }
+      .hero-title   { opacity: 0; transform: translateY(40px); }
+      .hero-sub     { opacity: 0; transform: translateY(30px); }
+      .hero-btns    { opacity: 0; transform: translateY(30px); }
+      .hero-image   { opacity: 0; transform: translateX(60px); }
+
+      /* ── Video section ── */
+      #video-section {
+        position: relative;
+        background: linear-gradient(135deg, #002d39 0%, #154452 50%, #0d2e26 100%);
+        overflow: hidden;
+      }
+      #video-section::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 30% 50%, rgba(253,136,94,0.15) 0%, transparent 60%),
+                    radial-gradient(ellipse at 70% 50%, rgba(21,68,82,0.3) 0%, transparent 60%);
+      }
+      .video-wrapper {
+        position: relative;
+        border-radius: 1.5rem;
+        overflow: hidden;
+        box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1);
+        transform: perspective(1000px) rotateY(0deg);
+        transition: transform 0.6s ease;
+      }
+      .video-wrapper:hover {
+        transform: perspective(1000px) rotateY(-2deg) scale(1.01);
+      }
+      .video-play-btn {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0,0,0,0.35);
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      .video-play-btn:hover { background: rgba(0,0,0,0.15); }
+      .video-play-btn .play-icon {
+        width: 80px; height: 80px;
+        background: linear-gradient(135deg, #fd885e, #9f411d);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 0 40px rgba(253,136,94,0.6);
+        transition: transform 0.3s, box-shadow 0.3s;
+        animation: pulse-ring 2s infinite;
+      }
+      .video-play-btn:hover .play-icon {
+        transform: scale(1.12);
+        box-shadow: 0 0 60px rgba(253,136,94,0.8);
+      }
+      @keyframes pulse-ring {
+        0%, 100% { box-shadow: 0 0 40px rgba(253,136,94,0.6); }
+        50%       { box-shadow: 0 0 70px rgba(253,136,94,0.9), 0 0 0 14px rgba(253,136,94,0.15); }
+      }
+
+      /* ── Stat counter cards ── */
+      .stat-card {
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12);
+        backdrop-filter: blur(12px);
+        border-radius: 1rem;
+        padding: 1.5rem 2rem;
+        transition: transform 0.3s, background 0.3s;
+      }
+      .stat-card:hover {
+        background: rgba(255,255,255,0.12);
+        transform: translateY(-4px);
+      }
+
+      /* ── Glow underline on section headings ── */
+      .glow-underline {
+        display: inline-block;
+        position: relative;
+      }
+      .glow-underline::after {
+        content: '';
+        position: absolute;
+        bottom: -4px; left: 0; right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #fd885e, #9f411d);
+        border-radius: 999px;
+        box-shadow: 0 0 12px rgba(253,136,94,0.7);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.6s ease 0.3s;
+      }
+      .glow-underline.active::after { transform: scaleX(1); }
+
+      /* ── Feature card hover lift ── */
+      .feature-lift {
+        transition: transform 0.35s cubic-bezier(.25,.8,.25,1), box-shadow 0.35s;
+      }
+      .feature-lift:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 24px 48px rgba(0,45,57,0.18);
+      }
+
+      /* ── Shimmer on badges ── */
+      @keyframes shimmer {
+        0%   { background-position: -200% center; }
+        100% { background-position: 200% center; }
+      }
+      .shimmer-badge {
+        background: linear-gradient(90deg, #c7eade 0%, #fff 40%, #c7eade 100%);
+        background-size: 200% auto;
+        animation: shimmer 3s linear infinite;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+      }
+
+      /* ── Floating scan indicator ── */
+      @keyframes float-card {
+        0%, 100% { transform: translateY(0px); }
+        50%       { transform: translateY(-10px); }
+      }
+      .float-anim { animation: float-card 3s ease-in-out infinite; }
+
+      /* ── Modal video ── */
+      #demo-modal video {
+        width:100%; height:100%; object-fit:cover; display:block;
+      }
+    </style>
+</head>
+<body class="bg-surface-container-low font-body text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-container">
+<!-- TopNavBar -->
+<nav id="navbar" class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
+<a href="#hero" class="text-xl font-black text-[#154452] dark:text-white tracking-tighter font-headline">FoodDoctor AI</a>
+<!-- Desktop Navigation -->
+<div class="hidden md:flex items-center space-x-8">
+<a data-section="features" class="font-['Epilogue'] tracking-tight font-bold text-sm uppercase text-[#9f411d] dark:text-[#fd885e] border-b-2 border-[#9f411d] pb-1" href="#features">Analysis</a>
+<a data-section="features" class="font-['Epilogue'] tracking-tight font-bold text-sm uppercase text-[#154452]/70 dark:text-slate-400 hover:text-[#154452] dark:hover:text-white transition-colors" href="#features">Nutritionists</a>
+<a data-section="pricing" class="font-['Epilogue'] tracking-tight font-bold text-sm uppercase text-[#154452]/70 dark:text-slate-400 hover:text-[#154452] dark:hover:text-white transition-colors" href="#pricing">Pricing</a>
+</div>
+<div class="flex items-center gap-3">
+  <!-- Dark mode toggle -->
+  <button id="dark-toggle" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+    <span id="moon-icon" class="material-symbols-outlined text-[#154452] dark:text-white">dark_mode</span>
+    <span id="sun-icon" class="material-symbols-outlined text-yellow-400 hidden">light_mode</span>
+  </button>
+  <!-- Mobile menu button -->
+  <button id="menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+    <span class="material-symbols-outlined text-[#154452] dark:text-white">menu</span>
+  </button>
+  <button data-cta="start" class="hidden md:block bg-secondary text-white px-6 py-2.5 rounded-xl font-headline font-bold text-xs uppercase tracking-widest hover:opacity-80 transition-all">
+    Get Started
+  </button>
+</div>
+</div>
+<!-- Mobile menu -->
+<div id="mobile-menu" class="hidden md:hidden bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700">
+  <div class="flex flex-col px-8 py-4 space-y-4">
+    <a href="#features" class="font-bold text-sm uppercase text-[#154452] dark:text-white">Analysis</a>
+    <a href="#pricing" class="font-bold text-sm uppercase text-[#154452] dark:text-white">Pricing</a>
+    <button data-cta="start" class="w-full bg-secondary text-white py-3 rounded-xl font-headline font-bold text-xs uppercase tracking-widest">Get Started</button>
+  </div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section id="hero" class="relative overflow-hidden min-h-[921px] flex items-center bg-surface-container-low dark:bg-slate-900 px-8 md:px-16">
+<!-- Background Video -->
+<video id="hero-video-bg" autoplay muted loop playsinline preload="none">
+  <source src="https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4" type="video/mp4">
+</video>
+<!-- Particles Canvas -->
+<canvas id="particles-canvas"></canvas>
+
+<div class="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center relative z-10">
+<div class="z-10">
+<span class="hero-badge inline-block px-4 py-1.5 rounded-full bg-tertiary-fixed font-headline font-bold text-[10px] uppercase tracking-[0.2em] mb-6">
+  <span class="shimmer-badge">The Future of Dietary Science</span>
+</span>
+<h1 class="hero-title font-headline font-black text-6xl md:text-8xl text-primary dark:text-white leading-[0.9] tracking-tighter mb-8">
+  Clinical Nutrition, <br/><span class="text-secondary">AI Precision</span>
+</h1>
+<p class="hero-sub text-lg text-on-surface-variant dark:text-slate-300 max-w-md mb-10 leading-relaxed">
+  Transform your relationship with food through real-time bio-molecular analysis and clinical-grade nutritional insights.
+</p>
+<div class="hero-btns flex flex-col sm:flex-row gap-4">
+  <button data-cta="start" class="clinical-gradient text-on-secondary px-8 py-4 rounded-xl font-headline font-bold text-sm uppercase tracking-widest shadow-lg hover:shadow-xl hover:scale-105 transition-all">
+    Get Started for Free
+  </button>
+  <button id="demo-btn" class="glass-card border border-outline-variant/30 px-8 py-4 rounded-xl font-headline font-bold text-sm uppercase tracking-widest text-primary dark:text-white flex items-center justify-center gap-2 hover:scale-105 transition-all">
+    <span class="material-symbols-outlined text-xl">play_circle</span>
+    View Demo
+  </button>
+</div>
+</div>
+<div class="hero-image relative md:h-[800px] flex items-center justify-end">
+<!-- Asymmetric Bleed Image -->
+<div class="asymmetric-bleed h-[600px] rounded-l-[4rem] overflow-hidden shadow-2xl relative">
+  <img class="w-full h-full object-cover" data-alt="Close-up of a high-tech smartphone screen scanning a gourmet salmon salad." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfPBC7-Sd2wIyNoUahnYMrpeoRS6yl2V5vicBw5ESBBbWSL274D8Shhi3CoH3q5Jo79M3zxZNt0hkJWKBYXp2Pu4w6sdeaK2vX_pmgyA0_VzZ5CT79AF09TG9U-keYHDRgA6FqSyx2Wi4bBzWuYqKZAib20y3sEtBNrdETPJgGBx5Nmw9HC2iEYpFaQtsdvOCrTVcQpfnP6lQ_ggg-G7ZA3edHplISe4SGrtVq0PeP22xaYC-i9fldaXKM4WONf9r-unOFoB7LjLw"/>
+  <div class="absolute inset-0 bg-gradient-to-t from-primary/50 to-transparent"></div>
+  <!-- Float Card -->
+  <div class="float-anim absolute bottom-8 left-8 right-8 glass-card p-6 rounded-xl border border-white/20 shadow-2xl">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-full clinical-gradient flex items-center justify-center text-white">
+        <span class="material-symbols-outlined">biotech</span>
+      </div>
+      <div>
+        <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Scanning in progress</p>
+        <p class="text-primary font-headline font-bold">98.2% Accuracy Rate</p>
+      </div>
+    </div>
+    <!-- Animated progress bar -->
+    <div class="mt-3 h-1.5 bg-outline-variant/30 rounded-full overflow-hidden">
+      <div id="scan-bar" class="h-full clinical-gradient rounded-full" style="width:0%"></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ═══ See It In Action — Video Section ═══ -->
+<section id="video-section" class="py-28 px-8">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section header -->
+    <div class="text-center mb-16" data-aos="fade-up" data-aos-duration="800">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-white/70 font-headline font-bold text-[10px] uppercase tracking-[0.2em] mb-4">Live Demo</span>
+      <h2 class="font-headline font-black text-4xl md:text-5xl text-white mb-4">See It In <span class="text-secondary-container">Action</span></h2>
+      <p class="text-white/60 text-lg max-w-xl mx-auto">Watch our AI scan a meal in real-time — ingredient recognition, macro breakdown, and clinical insights in under 2 seconds.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-14">
+      <div class="stat-card text-center" data-aos="fade-up" data-aos-delay="0" data-aos-duration="700">
+        <p class="font-headline font-black text-4xl text-secondary-container" data-count="98">0</p>
+        <p class="text-white/60 text-sm mt-1 font-bold uppercase tracking-widest">% Scan Accuracy</p>
+      </div>
+      <div class="stat-card text-center" data-aos="fade-up" data-aos-delay="100" data-aos-duration="700">
+        <p class="font-headline font-black text-4xl text-secondary-container" data-count="2">0</p>
+        <p class="text-white/60 text-sm mt-1 font-bold uppercase tracking-widest">Sec Scan Speed</p>
+      </div>
+      <div class="stat-card text-center" data-aos="fade-up" data-aos-delay="200" data-aos-duration="700">
+        <p class="font-headline font-black text-4xl text-secondary-container" data-count="40000">0</p>
+        <p class="text-white/60 text-sm mt-1 font-bold uppercase tracking-widest">Active Members</p>
+      </div>
+    </div>
+
+    <!-- Main video player -->
+    <div class="video-wrapper" data-aos="zoom-in" data-aos-duration="900">
+      <video id="main-video" class="w-full block" style="max-height:520px; object-fit:cover;" poster="https://images.pexels.com/videos/3209828/pictures/preview-0.jpg" preload="metadata">
+        <source src="https://videos.pexels.com/video-files/3209828/3209828-hd_1920_1080_25fps.mp4" type="video/mp4">
+      </video>
+      <!-- Custom play overlay -->
+      <div class="video-play-btn" id="main-video-overlay">
+        <div class="play-icon">
+          <span class="material-symbols-outlined text-white text-4xl" style="margin-left:4px">play_arrow</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video caption -->
+    <p class="text-center text-white/40 text-sm mt-6 font-body" data-aos="fade-up" data-aos-duration="600">
+      Demo video: AI-powered food scanning technology in action · Source: Pexels (free license)
+    </p>
+  </div>
+</section>
+<!-- Bento Grid Features -->
+<section id="features" class="py-24 px-8 max-w-7xl mx-auto dark:bg-slate-900">
+<div class="mb-16" data-aos="fade-right" data-aos-duration="700">
+<h2 class="glow-underline font-headline font-black text-4xl text-primary dark:text-white tracking-tight mb-4">Precision Diagnostics</h2>
+<div class="h-1 w-20 bg-secondary rounded-full mt-4"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Large Feature: Real-time AI Scanner -->
+<div class="md:col-span-8 feature-lift group relative overflow-hidden rounded-xl bg-surface-container-lowest" data-aos="fade-right" data-aos-duration="800">
+<div class="aspect-video md:aspect-auto md:h-[500px] relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Overhead shot of a vibrant avocado and egg toast on artisanal bread with a futuristic UI scanning the ingredients for mineral content." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVRhkhv5vevmLBMCVpbi003AlzN-98aAARRkVuZglExoHkYbwoww-sVWCYFA_Ig6wWwMA_X-B8lDcC45aAUXAmcJNixDy0ZoSIoZbp6_e3jmaKzcRCsx519pfFiRlNRK_5DmND883kWl4Od13cYvgRiOFHWKU5vyVUOnUsukcbIHGO4rAMUnk34URcwwSCII5OAmigPzOy6ne0CjceOgCK17yzJ0diiwqzI9p59Ic-1x2owt9LDz8arrrALIYGMWkdBmU1M9AR6_E"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container/80 via-primary-container/20 to-transparent p-12 flex flex-col justify-end">
+<span class="material-symbols-outlined text-tertiary-fixed text-5xl mb-6">camera_indoor</span>
+<h3 class="text-white font-headline font-black text-4xl mb-4 leading-none">Real-time AI Scanner</h3>
+<p class="text-on-primary-container font-medium max-w-sm">Point your camera. Our neural network identifies ingredients, portion sizes, and hidden additives in under 2 seconds.</p>
+</div>
+</div>
+</div>
+<!-- Feature: AI Nutritionist -->
+<div class="md:col-span-4 flex flex-col gap-8" data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
+<div class="h-full feature-lift glass-card p-10 rounded-xl border border-outline-variant/10 flex flex-col">
+<div class="w-14 h-14 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary mb-8">
+<span class="material-symbols-outlined text-3xl">smart_toy</span>
+</div>
+<h3 class="font-headline font-extrabold text-2xl text-primary mb-4 leading-tight">AI Concierge</h3>
+<p class="text-on-surface-variant leading-relaxed">Personalized dietary adjustments based on your specific blood markers and metabolic rate.</p>
+<div class="mt-auto pt-8">
+<img class="w-full h-32 object-cover rounded-lg" data-alt="High-quality close up of a fresh Mediterranean bowl." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9jYXQErbFJDAgBnX6cS5OvuYlD6K12gI2oVdMxJgZoeetmI0vEdWqTkn69CR6LWBPnWLJW5Wot7nQtjoXZMZMTkbs2nYxCWeHQPIfpgGG8-dFThqS8x6GqvvVAqdsiB6gNb3JqWg-Ch9QbKyTWJcUFIBRKe6tnRZuX_AiqtnImBjfwlHwneltQIFjVC6y6oBErEGFUFcNLjbL8mre6Y3WYp7BLdCTcV-P7LLXSJrEIV_oHY_4eAbdTcCV8t11MWCrOxOaHRenn3w"/>
+</div>
+</div>
+</div>
+<!-- Feature: Clinical Health Markers -->
+<div class="md:col-span-4 feature-lift glass-card p-10 rounded-xl border border-outline-variant/10" data-aos="fade-up" data-aos-duration="700" data-aos-delay="150">
+<div class="w-14 h-14 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary mb-8">
+<span class="material-symbols-outlined text-3xl">monitoring</span>
+</div>
+<h3 class="font-headline font-extrabold text-2xl text-primary mb-4 leading-tight">Clinical Markers</h3>
+<p class="text-on-surface-variant leading-relaxed">Integration with continuous glucose monitors and laboratory blood work for 360° health visibility.</p>
+</div>
+<div class="md:col-span-8 relative overflow-hidden rounded-xl bg-primary-container flex flex-col md:flex-row items-center">
+<div class="p-12 md:w-1/2">
+<h3 class="text-white font-headline font-black text-3xl mb-4">Integrative Science</h3>
+<p class="text-on-primary-container mb-8">Synchronize your biometrics with your plate. Discover how your dinner affects your sleep tonight.</p>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-white text-sm font-bold">
+<span class="material-symbols-outlined text-secondary text-xl">check_circle</span>
+                                Sleep Architecture Impact
+                            </li>
+<li class="flex items-center gap-3 text-white text-sm font-bold">
+<span class="material-symbols-outlined text-secondary text-xl">check_circle</span>
+                                Glycemic Variability Score
+                            </li>
+</ul>
+</div>
+<div class="md:w-1/2 h-64 md:h-full relative">
+<img class="w-full h-full object-cover" data-alt="Macro photography of blue and orange digital waves representing health data and biological signals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJZtOXgvncq_Pro5zatFV2pidQBfOseqoT3EBI-fhU__kZnmpLLsxLJtkrdOramjQH5_FiMmAIoQeAjvJDpYHqmFCo8BEG7Q_QNYujdX8fS0LLm1G0qit9CyOSV80M7fPA6h0E3mEobNFKtcaB0Mdcs3XWy8t_pW_03nTf-1eDdp9EVDefcYK_5oS37jKmHOCGYfFb-4pJdzdvjzL1tXfXPgYJ15Q-hJTSrFQO9lqOisF48QW7fye9Ywe1MjoE6QIP9OWrlCI7Z30"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Subscription Section -->
+<section id="pricing" class="bg-surface-container dark:bg-slate-800 py-24 px-8">
+<div class="max-w-7xl mx-auto">
+<div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="700">
+<h2 class="font-headline font-black text-5xl text-primary dark:text-white mb-6">Elevate Your Metabolism</h2>
+<p class="text-on-surface-variant text-lg">Choose the tier that matches your biological goals.</p>
+<!-- Billing toggle -->
+<div class="flex items-center justify-center gap-4 mt-8">
+  <span id="label-monthly" class="text-sm font-bold text-[#154452] dark:text-white">Monthly</span>
+  <label class="relative inline-flex items-center cursor-pointer">
+    <input type="checkbox" id="price-toggle" class="sr-only peer">
+    <div class="w-12 h-6 bg-slate-300 peer-checked:bg-secondary rounded-full transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-6"></div>
+  </label>
+  <span id="label-yearly" class="text-sm text-[#154452]/60 dark:text-slate-400">Yearly <span class="text-xs text-secondary font-bold">-20%</span></span>
+</div>
+</div>
+<div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+<!-- Standard Tier -->
+<div class="bg-surface-container-lowest p-10 rounded-xl flex flex-col border border-outline-variant/10">
+<p class="text-[10px] uppercase font-bold tracking-[0.2em] text-on-surface-variant mb-4">Essentials</p>
+<h3 class="font-headline font-black text-3xl text-primary mb-2">Basic</h3>
+<div class="text-4xl font-headline font-bold text-primary mb-8">
+  <span class="price-monthly">$0<span class="text-sm font-normal text-on-surface-variant"> / forever</span></span>
+  <span class="price-yearly hidden">$0<span class="text-sm font-normal text-on-surface-variant"> / forever</span></span>
+</div>
+<ul class="space-y-5 mb-12">
+<li class="flex items-start gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary">done</span>
+<span>3 AI Scans per day</span>
+</li>
+<li class="flex items-start gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary">done</span>
+<span>Basic Macro Tracking</span>
+</li>
+<li class="flex items-start gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary">done</span>
+<span>Public Recipe Database</span>
+</li>
+</ul>
+<button class="w-full py-4 rounded-xl border-2 border-primary text-primary font-headline font-bold text-sm uppercase tracking-widest mt-auto hover:bg-primary hover:text-white transition-colors">
+                            Current Plan
+                        </button>
+</div>
+<!-- Premium Tier -->
+<div class="bg-primary-container p-10 rounded-xl flex flex-col relative overflow-hidden shadow-2xl scale-105 z-10">
+<div class="absolute top-6 right-6 px-3 py-1 bg-secondary text-white text-[10px] font-bold uppercase tracking-widest rounded-full">Recommended</div>
+<p class="text-[10px] uppercase font-bold tracking-[0.2em] text-on-primary-container mb-4">The Clinical Choice</p>
+<h3 class="font-headline font-black text-3xl text-white mb-2">Premium</h3>
+<div class="text-4xl font-headline font-bold text-white mb-8">
+  <span class="price-monthly">$19<span class="text-sm font-normal text-on-primary-container"> / month</span></span>
+  <span class="price-yearly hidden">$15<span class="text-sm font-normal text-on-primary-container"> / month</span></span>
+</div>
+<ul class="space-y-5 mb-12">
+<li class="flex items-start gap-4 text-white">
+<span class="material-symbols-outlined text-secondary-container">verified</span>
+<span>Unlimited AI Spectral Scans</span>
+</li>
+<li class="flex items-start gap-4 text-white">
+<span class="material-symbols-outlined text-secondary-container">verified</span>
+<span>24/7 AI Nutritionist Chat</span>
+</li>
+<li class="flex items-start gap-4 text-white">
+<span class="material-symbols-outlined text-secondary-container">verified</span>
+<span>Clinical Blood Work Integration</span>
+</li>
+<li class="flex items-start gap-4 text-white">
+<span class="material-symbols-outlined text-secondary-container">verified</span>
+<span>Anti-Inflammatory Meal Protocols</span>
+</li>
+<li class="flex items-start gap-4 text-white">
+<span class="material-symbols-outlined text-secondary-container">verified</span>
+<span>Real-time CGM Syncing</span>
+</li>
+</ul>
+<button data-cta="premium" class="w-full py-4 rounded-xl clinical-gradient text-white font-headline font-bold text-sm uppercase tracking-widest mt-auto shadow-lg hover:scale-105 transition-all">
+  Go Premium
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24 px-8 text-center bg-surface-container-lowest">
+<div class="max-w-3xl mx-auto glass-card p-16 rounded-[3rem] border border-outline-variant/10">
+<h2 class="font-headline font-black text-4xl text-primary mb-6">Ready to decode your biology?</h2>
+<p class="text-on-surface-variant mb-10 text-lg">Join 40,000+ members optimizing their longevity through clinical nutritional intelligence.</p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+<button data-cta="start" class="bg-primary text-white px-10 py-5 rounded-xl font-headline font-bold text-sm uppercase tracking-widest hover:opacity-90 hover:scale-105 transition-all">
+  Get Started for Free
+</button>
+<div class="flex -space-x-3 overflow-hidden">
+<img class="inline-block h-10 w-10 rounded-full ring-2 ring-white" data-alt="portrait of smiling user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU9QdhhwMr3aXLhly90Gjj5BDuMM1tdUpEFG1hMotjXGqnqlTmW3CD3zaWAtU4BcyRtaYbXLAdOlxV2muM6EcuLn4BiEPm6Gib4t-mKAnjBY3pFHyGTpV1GYGK878cxdpp546WOCdm-Q98nQ3zw017njz-J3FnuMCZCC2b9N-WyXwL8AJLIurjANlAjikUIcWsxtjHjdqsHJYCxEjWBGwXnINQTFvkzagUaV7pIBcqK1MMCTUjbs1B-oSOxnW4D8s6K3dC93PClt4"/>
+<img class="inline-block h-10 w-10 rounded-full ring-2 ring-white" data-alt="portrait of smiling user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy4adklOJ1Ph40qTxLEgPY_EBsEf53QwucOowIHxfQA_HBBjeZFk3SVZJuvUHmGV8XjOkTJsOufHXh_GwIFNs7CWqJfVAhm3QNJd4AWgCXToOu1dPNJk2altnKkeFxEZY9P1wcIzYKWIMugGqJjxisp1x1QAShxyIMpJwQrGygGm2RqWk-VKFQBnGNdNecR5R25SiAkfK1NrJpcI1yjow1JlNK7Ud00e6Ka-0N-xNfTKTagXZIGfonFFoabqxWxGQ8sJ_PPmzAD0s"/>
+<img class="inline-block h-10 w-10 rounded-full ring-2 ring-white" data-alt="portrait of smiling user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhwerBa3tJUvKpIFQdsmWjo0dAYPpRcQ3Evs9v9eDiwSKWd1pxW3rt4sHAaaVebkl4xy9jcsaJuykT-8lZC60lXaYWhrenY3WCeCSCx42Kj59-tiZvoIrziIIZo4ylODSy8FP69zTJFyNJI8k55ZIX2gAIeaudaB8SPHRuvNp_XokunZgDXewAQVhl1BcwOSGJSJc_HDTRCoMJ_jJVm9n-OzIoZh4z7UfGe892PfLVxtg2emVlACd0J2EEBKOfVDdzRDRtWPRdPb8"/>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#154452] dark:bg-slate-950 w-full py-12 px-8">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto space-y-6 md:space-y-0">
+<div class="text-lg font-bold text-white font-headline">FoodDoctor AI</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-['Epilogue'] text-xs tracking-wide text-slate-300 hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="font-['Epilogue'] text-xs tracking-wide text-slate-300 hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="font-['Epilogue'] text-xs tracking-wide text-slate-300 hover:text-white transition-colors" href="#">Clinical Whitepaper</a>
+<a class="font-['Epilogue'] text-xs tracking-wide text-slate-300 hover:text-white transition-colors" href="#">Contact Support</a>
+</div>
+<div class="font-['Epilogue'] text-xs tracking-wide text-white opacity-90 hover:opacity-100 transition-opacity">
+                © 2024 FoodDoctor AI. Clinical Grade Nutrition Analysis.
+            </div>
+</div>
+</footer>
+<!-- Demo Modal -->
+<div id="demo-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[9999] items-center justify-center p-4">
+  <div class="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden max-w-3xl w-full shadow-2xl relative" style="animation: modalIn 0.35s cubic-bezier(.25,.8,.25,1) both;">
+    <button id="modal-close" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/40 flex items-center justify-center text-white hover:bg-black/60 transition-colors">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    <!-- Actual video from Pexels free CDN -->
+    <div class="aspect-video bg-slate-950 relative overflow-hidden">
+      <video id="modal-video" class="w-full h-full object-cover" controls poster="https://images.pexels.com/videos/3209828/pictures/preview-0.jpg" preload="none">
+        <source src="https://videos.pexels.com/video-files/3209828/3209828-hd_1920_1080_25fps.mp4" type="video/mp4">
+        <p class="text-white text-center p-8">Your browser does not support HTML5 video.</p>
+      </video>
+    </div>
+    <div class="p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="font-headline font-black text-primary dark:text-white text-lg">FoodDoctor AI — Live Demo</p>
+        <p class="text-on-surface-variant text-sm">Real-time food scanning with bio-molecular analysis</p>
+      </div>
+      <button data-cta="start" class="clinical-gradient text-white px-8 py-3 rounded-xl font-headline font-bold text-sm uppercase tracking-widest whitespace-nowrap hover:scale-105 transition-all">
+        Start Free Trial
+      </button>
+    </div>
+  </div>
+</div>
+<!-- AOS Animate On Scroll -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="script.js"></script>
+</body></html>
